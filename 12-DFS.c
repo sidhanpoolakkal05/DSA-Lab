@@ -8,7 +8,7 @@ int status;
 struct node *next, *point;
 } node;
 node *g = NULL;
-// Add vertex
+
 void addvertex(int n)
 {
 node *t = (node *)malloc(sizeof(node));
@@ -18,14 +18,14 @@ t->point = NULL;
 t->next = g;
 g = t;
 }
-// Find vertex
+
 node *find(int n)
 {
 node *t = g;
 while (t != NULL && t->data != n)
 t = t->next;return t;
 }
-// Add edge
+
 void addedge(int u, int v)
 {
 node *v1, *v2, *t;
@@ -36,7 +36,7 @@ t->next = v1->point;
 t->point = v2;
 v1->point = t;
 }
-// DFS Visit
+
 void dfs_visit(node *u)
 {
 node *t, *t1;
@@ -50,7 +50,7 @@ if (t1->status == 0)
 dfs_visit(t1);t = t->next;
 }
 }
-// DFS Traversal
+
 void dfs(node *s)
 {
 node *t;
@@ -62,7 +62,7 @@ t = t->next;
 }
 dfs_visit(s);
 }
-// Main function
+
 int main()
 {
 addvertex(1);
